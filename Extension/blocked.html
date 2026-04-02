@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blocked by Shield</title>
+   
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0c10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #e8eaf0;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 100%;
+            padding: 20px;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .blocked-url {
+            font-size: 13px;
+            color: #5a6479;
+            padding: 8px 16px;
+            background: #12161e;
+            border: 1px solid #232a38;
+            border-radius: 8px;
+            font-family: monospace;
+            margin-bottom: 24px;
+            word-break: break-all;
+        }
+
+        .reason-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            background: rgba(0,229,160,0.12);
+            color: #00e5a0;
+            border: 1px solid rgba(0,229,160,0.3);
+        }
+
+        .message {
+            font-size: 15px;
+            color: #8892a4;
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            background: #12161e;
+            color: #e8eaf0;
+            border: 1px solid #232a38;
+        }
+
+        .btn-settings {
+            background: linear-gradient(135deg, #00e5a0, #4f9eff);
+            color: #0a0c10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 80 80" fill="none">
+            <path d="M40 5L10 17.5V40C10 56.569 23.431 70 40 70C56.569 70 70 56.569 70 40V17.5L40 5Z" fill="url(#g1)" />
+            <path d="M27 40L36 49L53 32" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <defs><linearGradient id="g1" x1="10" y1="5" x2="70" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00e5a0" /><stop offset="100%" stop-color="#4f9eff" /></linearGradient></defs>
+        </svg>
+        <h1>Access Blocked</h1>
+        <div class="blocked-url" id="blockedUrl">—</div>
+        <div class="reason-pill">🛡️ Blocked by Shield</div>
+        <p class="message">This site is blocked by the <strong>Shield Blocker</strong> extension.<br />Manage your block lists from the extension popup.</p>
+        <div class="btn-row">
+            <button class="btn btn-back" id="backBtn">← Go Back</button>
+        </div>
+
+        <script src="blocked.js"></script>
+    </div> 
+</body>
+</html>
+
+
+<!-----
+
+## `rules/adult_rules.json`
+> *(Get this from the ZIP I sent earlier — it's 50 entries, too long to paste here. Or copy it from the downloaded file.)*
+
+## `rules/shopping_rules.json`
+> *(Same — get from the ZIP. Contains Amazon all regions, Flipkart, Myntra, eBay, Walmart, etc.)*
+
+---
+
+## ✅ Quick Summary
+```
+1. Create folder: shield-extension/
+2. Paste each file above into it
+3. Copy rules/ folder from the ZIP
+4. Go to chrome://extensions/
+5. Enable Developer Mode
+6. Click "Load unpacked" → select your folder
+7. Click the Shield icon in toolbar → use the toggles-->

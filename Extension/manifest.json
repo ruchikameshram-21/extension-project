@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Shield – Site Blocker",
+  "version": "1.0.0",
+  "description": "Block 18+ adult content and shopping websites with one click. Full subdomain coverage.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup-site.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  //"declarative_net_request": {
+  //  "rule_resources": [
+  //    {
+  //      "id": "adult_rules",
+  //      "enabled": true,
+  //      "path": "rules/adult_rules.json"
+  //    },
+  //    {
+  //      "id": "shopping_rules",
+  //      "enabled": true,
+  //      "path": "rules/shopping_rules.json"
+  //    }
+  //  ]
+  //},
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [ "<all_urls>" ],
+      "js": [ "content.js" ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [ "popup-site.html", "blocked.html","popup-sensitive.html" ],
+      "matches": [ "<all_urls>" ]
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Shield</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Mono&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0a0c10;
+            --surface: #12161e;
+            --surface2: #1a1f2b;
+            --border: #232a38;
+            --accent-red: #ff3b5c;
+            --accent-blue: #4f9eff;
+            --accent-green: #00e5a0;
+            --text: #e8eaf0;
+            --text-muted: #5a6479;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 340px;
+            min-height: 480px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .shield-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            margin-left: auto;
+            transition: background 0.3s;
+        }
+
+            .status-dot.active {
+                background: var(--accent-green);
+                box-shadow: 0 0 8px var(--accent-green);
+            }
+
+        .cards {
+            padding: 16px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: border-color 0.2s;
+        }
+
+            .card.active-adult {
+                border-color: rgba(255,59,92,0.35);
+                background: rgba(255,59,92,0.04);
+            }
+
+            .card.active-shop {
+                border-color: rgba(79,158,255,0.35);
+                background: rgba(79,158,255,0.04);
+            }
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--surface2);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+
+        .card.active-adult .badge {
+            background: rgba(255,59,92,0.15);
+            color: var(--accent-red);
+            border-color: rgba(255,59,92,0.3);
+        }
+
+        .card.active-shop .badge {
+            background: rgba(79,158,255,0.15);
+            color: var(--accent-blue);
+            border-color: rgba(79,158,255,0.3);
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+            .toggle input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+                position: absolute;
+            }
+
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: var(--border);
+            cursor: pointer;
+            transition: background 0.25s, box-shadow 0.25s;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), background 0.25s;
+            pointer-events: none;
+        }
+
+        .toggle input:checked + .toggle-track .toggle-thumb {
+            transform: translateX(20px);
+            background: #fff;
+        }
+
+        .toggle.adult input:checked + .toggle-track {
+            background: var(--accent-red);
+            box-shadow: 0 0 12px rgba(255,59,92,0.4);
+        }
+
+        .toggle.shop input:checked + .toggle-track {
+            background: var(--accent-blue);
+            box-shadow: 0 0 12px rgba(79,158,255,0.4);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0 16px;
+        }
+
+        .custom-section {
+            padding: 14px 16px 16px;
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+            .add-row input {
+                flex: 1;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 8px 12px;
+                font-family: 'Fira Mono', monospace;
+                font-size: 11px;
+                color: var(--text);
+                outline: none;
+                min-width: 0;
+            }
+
+                .add-row input:focus {
+                    border-color: var(--accent-green);
+                }
+
+        .add-btn {
+            background: var(--accent-green);
+            color: #0a0c10;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .error-msg {
+            font-size: 10px;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+            min-height: 14px;
+        }
+
+        .sites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+
+        .site-chip {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 10px;
+        }
+
+        .site-chip-domain {
+            flex: 1;
+            font-family: 'Fira Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-green);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .site-chip-prefix {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0 0 0 8px;
+        }
+
+            .remove-btn:hover {
+                color: var(--accent-red);
+            }
+
+        .empty-msg {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        .footer {
+            padding: 8px 16px 14px;
+        }
+
+        .stats {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+            .stats span {
+                color: var(--accent-green);
+                font-weight: 600;
+            }
+
+        .loading {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,12,16,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 100;
+        }
+
+            .loading.visible {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent-green);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading"><div class="spinner"></div></div>
+    <div class="header">
+        <svg class="shield-icon" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L4 7V16C4 22.627 9.373 28 16 28C22.627 28 28 22.627 28 16V7L16 2Z" fill="url(#g)" />
+            <path d="M11 16L14.5 19.5L21 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <defs><linearGradient id="g" x1="4" y1="2" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00e5a0" /><stop offset="100%" stop-color="#4f9eff" /></linearGradient></defs>
+        </svg>
+        <div class="header-text"><h1>Shield Blocker</h1><p>Content Filter</p></div>
+        <div class="status-dot" id="statusDot"></div>
+    </div>
+    <div class="cards">
+        <div class="card" id="adultCard">
+            <div class="card-icon">🔞</div>
+            <div class="card-content">
+                <div class="card-title">Adult Content <span class="badge" id="adultBadge">OFF</span></div>
+                <div class="card-sub">50+ domains + all subdomains</div>
+            </div>
+            <label class="toggle adult">
+                <input type="checkbox" id="adultToggle" />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+            </label>
+        </div>
+        <div class="card" id="shopCard">
+            <div class="card-icon">🛒</div>
+            <div class="card-content">
+                <div class="card-title">Shopping Sites <span class="badge" id="shopBadge">OFF</span></div>
+                <div class="card-sub">Amazon, Flipkart, eBay + 45 more</div>
+            </div>
+            <label class="toggle shop">
+                <input type="checkbox" id="shopToggle" />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+            </label>
+        </div>
+    </div>
+    <div class="divider"></div>
+    <div class="custom-section">
+        <div class="section-label">Custom Block List</div>
+        <div class="add-row">
+            <input type="text" id="customInput" placeholder="example.com" autocomplete="off" spellcheck="false" />
+            <button class="add-btn" id="addBtn">+ Add</button>
+        </div>
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="sites-list" id="sitesList"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="footer"><div class="stats">Blocking <span id="totalCount">0</span> domain groups</div></div>
+    <script src="popup.js"></script>
+</body>
+</html>

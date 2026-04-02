@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 420px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: red;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .warning-box {
+            background: #fdf3d8;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+
+        .badge {
+            background: orange;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #2b6cb0;
+            color: #fff;
+        }
+
+        .secondary {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="header">
+            ⚠ Data Leakage Blocked
+        </div>
+
+        <p>Sensitive data was prevented from being shared</p>
+
+        <div class="warning-box">
+            <b id="type">Sensitive Data Detected</b>
+        </div>
+
+        <div class="info">
+            <span>Severity:</span>
+            <span class="badge">MEDIUM</span>
+        </div>
+
+        <div class="info">
+            <span>Site:</span>
+            <span id="site"></span>
+        </div>
+
+        <div class="buttons">
+            <button class="btn primary" onclick="clearPopup()">I understand, clear field</button>
+            <button class="btn secondary">Request exception</button>
+        </div>
+
+    </div>
+
+    <script>
+document.getElementById("site").innerText = location.hostname;
+
+function clearPopup() {
+    parent.document.getElementById("dlp-popup").remove();
+}
+    </script>
+
+</body>
+</html>

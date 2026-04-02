@@ -1,0 +1,182 @@
+[
+  {
+    "id": 101,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "amazon",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 102,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "flipkart",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 103,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "myntra",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 104,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "meesho",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 105,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "snapdeal",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 106,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "ajio",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 107,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "nykaa",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 108,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "bigbasket",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 109,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "jiomart",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 110,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "tatacliq",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 111,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "ebay",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 112,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "walmart",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 113,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "aliexpress",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 114,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "shein",
+      "resourceTypes": [ "main_frame" ]
+    }
+  },
+  {
+    "id": 115,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/popup-site.html" }
+    },
+    "condition": {
+      "urlFilter": "temu",
+      "resourceTypes": [ "main_frame" ]
+    }
+  }
+]
